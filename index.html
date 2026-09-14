@@ -131,6 +131,25 @@
             gap: 6px;
         }
 
+        @media (max-width: 900px) {
+            header { align-items: flex-start; }
+            h1 { width: 100%; }
+            .header-controls { width: 100%; flex-wrap: wrap; gap: 6px; }
+            .header-controls > div:first-child { flex: 1 1 auto; }
+            .faction-tabs {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+            .faction-tabs .btn {
+                width: 100%;
+                min-width: 0;
+                padding: 7px 5px;
+                font-size: 0.76rem;
+            }
+        }
+
         .faction-button-icons {
             display: inline-grid;
             grid-auto-flow: column;
@@ -205,6 +224,28 @@
         .btn-axis.active { background: #991b1b; color: white; border-color: #7f1d1d; box-shadow: 0 2px 6px rgba(153,27,27,0.35); }
         .btn-allies.active { background: #1e40af; color: white; border-color: #1e3a8a; box-shadow: 0 2px 6px rgba(30,64,175,0.35); }
 
+        .table-settings-btn {
+            width: 28px;
+            height: 28px;
+            display: inline-grid;
+            place-items: center;
+            padding: 0;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .table-settings-btn:hover,
+        .table-settings-btn:focus-visible {
+            background: #e2e8f0;
+            outline: 2px solid #60a5fa;
+            outline-offset: 1px;
+        }
+
         .layout {
             display: grid;
             grid-template-columns: 320px 1fr;
@@ -249,8 +290,10 @@
             border-bottom: 1px solid #cbd5e1;
         }
 
+        .counter-box.draw { border-left: 4px solid #2563eb; }
         .counter-box.hand { border-left: 4px solid #16a34a; }
-        .counter-box.blind { border-left: 4px solid #9333ea; }
+        .counter-box.blind,
+        .counter-box.opponent-discard { border-left: 4px solid #9333ea; }
 
         .counter-control {
             display: flex;
@@ -288,8 +331,123 @@
             outline: none;
         }
 
+        .counter-input.draw { color: #1d4ed8; }
         .counter-input.green { color: #15803d; }
         .counter-input.purple { color: #7e22ce; }
+
+        .quick-search-sides {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        #own-side-controls,
+        #opponent-side-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #own-side-controls[hidden],
+        #opponent-side-controls[hidden] {
+            display: none;
+        }
+
+        .quick-search-side-btn {
+            min-width: 0;
+            min-height: 32px;
+            border: 1px solid #94a3b8;
+            border-radius: 5px;
+            background: #f8fafc;
+            color: #334155;
+            cursor: pointer;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .quick-search-side-btn.axis { border-color: #b45309; }
+        .quick-search-side-btn.allies { border-color: #2563eb; }
+
+        .quick-search-side-btn:hover,
+        .quick-search-side-btn:focus-visible {
+            background: #e2e8f0;
+            outline: 2px solid #60a5fa;
+            outline-offset: 1px;
+        }
+
+        .draw-probability {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 7px;
+            padding-top: 6px;
+            border-top: 1px solid #dbe5f1;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .draw-probability strong {
+            color: #1d4ed8;
+            font-size: 1rem;
+        }
+
+        .deck-status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .deck-status-item {
+            min-width: 0;
+            padding-right: 8px;
+            border-right: 1px solid #dbe5f1;
+        }
+
+        .deck-status-item:last-child {
+            padding-right: 0;
+            border-right: 0;
+        }
+
+        .deck-status-label {
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .deck-status-value {
+            margin-top: 1px;
+            color: #0f172a;
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .discard-log-tile {
+            min-height: 350px;
+            aspect-ratio: 0.74;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 8px;
+            padding: 16px;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+            background: #334155;
+            color: #fffdf0;
+            box-shadow: 0 5px 12px rgba(16, 24, 20, 0.2);
+            text-align: center;
+        }
+
+        .discard-log-tile-icon { font-size: 2rem; line-height: 1; }
+        .discard-log-tile-label {
+            font-family: "Berringer", "Arial Narrow", sans-serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
 
         /* Phase Switch Toggle */
         .phase-switch-box {
@@ -298,34 +456,6 @@
             border-radius: 6px;
             border: 1px solid #cbd5e1;
         }
-
-        .side-selector {
-            background: #f8fafc;
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 1px solid #cbd5e1;
-        }
-
-        .side-selector-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .side-selector-btn {
-            min-height: 30px;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            background: #ffffff;
-            color: #334155;
-            cursor: pointer;
-            font-size: 0.78rem;
-            font-weight: 800;
-        }
-
-        .side-selector-btn.axis.active { background: #991b1b; border-color: #7f1d1d; color: #ffffff; }
-        .side-selector-btn.allies.active { background: #1e40af; border-color: #1e3a8a; color: #ffffff; }
 
         .phase-switch-title {
             font-size: 0.75rem;
@@ -1200,20 +1330,43 @@
         }
 
         .toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
             padding: 4px 9px;
             border-radius: 4px;
             font-size: 0.72rem;
             font-weight: 800;
             border: 1.5px solid #2563eb;
-            background: #ffffff;
+            background: #eff6ff;
             color: #2563eb;
             cursor: pointer;
-            transition: all 0.15s;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.22);
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .toggle-btn:hover,
+        .toggle-btn:focus-visible {
+            background: #dbeafe;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .toggle-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
         }
 
         .card-item.played .toggle-btn {
             border-color: #dc2626;
             color: #dc2626;
+            background: #fff1f2;
+        }
+
+        .card-item.played .toggle-btn:hover,
+        .card-item.played .toggle-btn:focus-visible {
+            background: #ffe4e6;
         }
 
         @media (max-width: 620px) {
@@ -1226,6 +1379,7 @@
             .faction-tabs .btn { width: 100%; min-width: 0; padding: 7px 5px; font-size: 0.72rem; }
             .card-grid { grid-template-columns: minmax(0, 1fr); }
             .card-item { width: 100%; min-height: 325px; }
+            .discard-log-tile { min-height: 325px; }
             .cards-panel { padding: 0; }
             .card-search-control { min-width: 0; width: 100%; }
             .sync-modal-backdrop { padding: 8px; }
@@ -1322,6 +1476,7 @@
                 </select>
                 <button onclick="createNewTable()" title="Create New Table" style="padding:2px 7px; font-size:0.85rem; font-weight:800; border:1px solid #16a34a; background:#dcfce7; color:#15803d; border-radius:4px; cursor:pointer;">+</button>
                 <button onclick="deleteCurrentTable()" title="Delete Current Table" style="padding:2px 7px; font-size:0.85rem; font-weight:800; border:1px solid #dc2626; background:#fee2e2; color:#b91c1c; border-radius:4px; cursor:pointer;">🗑️</button>
+                <button class="table-settings-btn" id="player-side-settings" type="button" onclick="togglePlayerSide()" title="Choose your side" aria-label="Choose your side">⚙</button>
                 <button class="sync-button" id="bga-sync-toggle" type="button" onclick="openBgaSyncDialog()" title="Open experimental BGA sync" hidden><span aria-hidden="true">&#10227;</span><span>Sync</span><span class="experimental-badge">Experimental</span></button>
             </div>
 
@@ -1349,54 +1504,72 @@
                 </div>
             </div>
 
-            <div class="side-selector">
-                <div class="stat-title">Your Side</div>
-                <div class="side-selector-buttons" role="group" aria-label="Your side">
-                    <button class="side-selector-btn axis" id="player-axis-button" type="button" onclick="setPlayerSide('Asse')">Axis</button>
-                    <button class="side-selector-btn allies" id="player-allies-button" type="button" onclick="setPlayerSide('Alleati')">Allies</button>
-                </div>
+            <div class="quick-search-sides" role="group" aria-label="Search a side">
+                <button class="quick-search-side-btn axis" type="button" onclick="openFactionSearch('Asse')">⌕ Search Axis</button>
+                <button class="quick-search-side-btn allies" type="button" onclick="openFactionSearch('Alleati')">⌕ Search Allies</button>
             </div>
 
-            <!-- Dynamic Faction Hand Size Input -->
-            <div class="counter-box hand">
-                <div class="stat-title" id="hand-size-title">AXIS HAND SIZE</div>
-                <div class="counter-control">
-                    <button class="counter-btn" onclick="adjustHandSize(-1)">-</button>
-                    <input type="number" id="hand-size-input" class="counter-input green" value="5" min="0" max="12" onchange="onHandSizeChange()">
-                    <button class="counter-btn" onclick="adjustHandSize(1)">+</button>
-                    <span style="font-size:0.7rem; color:var(--text-muted); line-height:1.2;">
-                        Current hand.
-                    </span>
+            <div id="own-side-controls">
+                <div class="counter-box draw">
+                    <div class="stat-title" id="next-turn-draw-title">AXIS NEXT TURN DRAW</div>
+                    <div class="counter-control">
+                        <button class="counter-btn" onclick="adjustNextTurnDraw(-1)">-</button>
+                        <input type="number" id="next-turn-draw-input" class="counter-input draw" value="1" min="1" max="12" onchange="onNextTurnDrawChange()">
+                        <button class="counter-btn" onclick="adjustNextTurnDraw(1)">+</button>
+                        <span style="font-size:0.7rem; color:var(--text-muted); line-height:1.2;">
+                            Cards to draw.
+                        </span>
+                    </div>
+                    <div class="draw-probability">
+                        <span>Each card in deck</span>
+                        <strong id="single-card-draw-probability">0%</strong>
+                    </div>
                 </div>
+
             </div>
 
-            <!-- Blind / Unknown Discards Counter -->
-            <div class="counter-box blind">
-                <div class="stat-title">FACE-DOWN DISCARDS / CONSCRIPTION</div>
-                <div class="counter-control">
-                    <button class="counter-btn" onclick="adjustBlindDiscards(-1)">-</button>
-                    <input type="number" id="blind-input" class="counter-input purple" value="0" min="0" max="30" onchange="onBlindChange()">
-                    <button class="counter-btn" onclick="adjustBlindDiscards(1)">+</button>
-                    <span style="font-size:0.7rem; color:var(--text-muted); line-height:1.2;">
-                        Face-down discards.
-                    </span>
+            <div id="opponent-side-controls" hidden>
+                <div class="counter-box hand">
+                    <div class="stat-title" id="hand-size-title">OPPONENT HAND SIZE</div>
+                    <div class="counter-control">
+                        <button class="counter-btn" onclick="adjustHandSize(-1)">-</button>
+                        <input type="number" id="hand-size-input" class="counter-input green" value="5" min="0" max="12" onchange="onHandSizeChange()">
+                        <button class="counter-btn" onclick="adjustHandSize(1)">+</button>
+                        <span style="font-size:0.7rem; color:var(--text-muted); line-height:1.2;">Current hand.</span>
+                    </div>
+                </div>
+
+                <div class="counter-box blind">
+                    <div class="stat-title">FACE-DOWN DISCARDS</div>
+                    <div class="counter-control">
+                        <button class="counter-btn" onclick="adjustBlindDiscards(-1)">-</button>
+                        <input type="number" id="blind-input" class="counter-input purple" value="0" min="0" max="30" onchange="onBlindChange()">
+                        <button class="counter-btn" onclick="adjustBlindDiscards(1)">+</button>
+                        <span style="font-size:0.7rem; color:var(--text-muted); line-height:1.2;">Not revealed.</span>
+                    </div>
                 </div>
             </div>
 
             <!-- Deck Stats -->
             <div class="stat-box">
-                <div class="stat-title" id="deck-remaining-title">Remaining Deck</div>
-                <div class="stat-value" id="deck-remaining">0 cards</div>
-                <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;" id="deck-sub-breakdown">
-                    <!-- Breakdown -->
+                <div class="stat-title" id="deck-remaining-title">AXIS CARD STATUS</div>
+                <div class="deck-status-grid">
+                    <div class="deck-status-item">
+                        <div class="deck-status-label" id="deck-primary-label">In deck</div>
+                        <div class="deck-status-value" id="deck-remaining">0</div>
+                    </div>
+                    <div class="deck-status-item">
+                        <div class="deck-status-label" id="deck-secondary-label">Revealed</div>
+                        <div class="deck-status-value" id="revealed-count">0</div>
+                    </div>
                 </div>
             </div>
 
             <!-- Streamlined Reactions Probability Section (NO SCROLL!) -->
             <div>
                 <div class="stat-title" style="margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-                    <span>CHANCE IN HAND BY NATION</span>
-                    <span style="font-size:0.68rem; color:#855b18; font-weight:700;">⚡ Live %</span>
+                    <span id="reaction-probability-title">NEXT TURN DRAW PROBABILITY</span>
+                    <span id="next-turn-draw-summary" style="font-size:0.68rem; color:#1d4ed8; font-weight:700;">1-card draw</span>
                 </div>
                 <div class="reaction-stats" id="reaction-stats-list">
                     <!-- Compact Streamlined Groups -->
@@ -1404,7 +1577,7 @@
             </div>
 
             <button class="btn" onclick="resetCurrentFaction()" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#1e293b; margin-top:2px;">
-                🔄 Reset Active Faction
+                🔄 Reset Active Side
             </button>
         </div>
 
@@ -1422,7 +1595,7 @@
                     <button class="toolbar-icon-btn" type="button" onclick="closeCardSearch()" title="Clear search" aria-label="Clear search">&#215;</button>
                 </div>
                 <button class="filter-btn active" onclick="setFilter('all', this)" id="f-all">All Cards</button>
-                <button class="filter-btn" onclick="setFilter('deck', this)" id="f-deck">In Deck / Probable</button>
+                <button class="filter-btn" onclick="setFilter('deck', this)" id="f-deck">In Deck</button>
                 <button class="filter-btn" onclick="setFilter('played', this)" id="f-played">Revealed</button>
                 
                 <div class="filter-divider"></div>
@@ -1661,39 +1834,104 @@
             return currentFaction !== getPlayerSide();
         }
 
-        function getCardStateLabel() {
-            return isTrackingOpponent() ? 'Revealed' : 'Discarded';
+        function restoreTableViewState() {
+            const meta = getTrackerMeta();
+            includeLateWar = meta.includeLateWar === true;
+            currentFaction = meta.activeFaction === 'Asse' || meta.activeFaction === 'Alleati'
+                ? meta.activeFaction
+                : getPlayerSide();
+        }
+
+        function togglePlayerSide() {
+            const currentSide = getPlayerSide();
+            const nextSide = getOpponentSide(currentSide);
+            if (!confirm(`Set your side to ${nextSide === 'Asse' ? 'Axis' : 'Allies'} for this table?`)) return;
+            getTrackerMeta().playerSide = nextSide;
+            getTrackerMeta().activeFaction = nextSide;
+            currentFaction = nextSide;
+            saveState();
+            render();
+        }
+
+        function getFactionHandSize(faction = currentFaction) {
+            const meta = getTrackerMeta();
+            const byFaction = meta.handSizes || {};
+            const configuredValue = Number(byFaction[faction]);
+            const fallback = getCurrentEdition().defaultHandSize;
+            return Math.max(0, Math.min(12, Number.isFinite(configuredValue) ? configuredValue : fallback));
+        }
+
+        function setFactionHandSize(value, faction = currentFaction) {
+            const meta = getTrackerMeta();
+            meta.handSizes = meta.handSizes || {};
+            meta.handSizes[faction] = Math.max(0, Math.min(12, value));
+        }
+
+        function getFactionBlindDiscards(faction = currentFaction) {
+            const meta = getTrackerMeta();
+            const byFaction = meta.blindDiscards || {};
+            const configuredValue = Number(byFaction[faction]);
+            return Math.max(0, Math.min(30, Number.isFinite(configuredValue) ? configuredValue : 0));
+        }
+
+        function setFactionBlindDiscards(value, faction = currentFaction) {
+            const meta = getTrackerMeta();
+            meta.blindDiscards = meta.blindDiscards || {};
+            meta.blindDiscards[faction] = Math.max(0, Math.min(30, value));
+        }
+
+        function getRevealTimeline(faction = currentFaction) {
+            const meta = getTrackerMeta();
+            meta.revealTimeline = meta.revealTimeline || {};
+            meta.revealTimeline[faction] = Array.isArray(meta.revealTimeline[faction]) ? meta.revealTimeline[faction] : [];
+            return meta.revealTimeline[faction];
+        }
+
+        function addRevealTimelineEntry(faction, type, cardName = '') {
+            getRevealTimeline(faction).push({ type, cardName });
+        }
+
+        function removeLatestRevealTimelineEntry(faction, type, cardName = '') {
+            const timeline = getRevealTimeline(faction);
+            for (let index = timeline.length - 1; index >= 0; index -= 1) {
+                const entry = timeline[index];
+                if (entry.type === type && (!cardName || entry.cardName === cardName)) {
+                    timeline.splice(index, 1);
+                    return;
+                }
+            }
+        }
+
+        function updateFactionBlindDiscards(faction, value) {
+            const currentValue = getFactionBlindDiscards(faction);
+            const nextValue = Math.max(0, Math.min(30, value));
+            const difference = nextValue - currentValue;
+
+            if (difference > 0) {
+                for (let index = 0; index < difference; index += 1) addRevealTimelineEntry(faction, 'discard');
+            } else if (difference < 0) {
+                for (let index = 0; index < Math.abs(difference); index += 1) removeLatestRevealTimelineEntry(faction, 'discard');
+            }
+
+            setFactionBlindDiscards(nextValue, faction);
+            return nextValue;
         }
 
         function getCardViewMode() {
             return getTrackerMeta().cardViewMode === 'recap' ? 'recap' : 'cards';
         }
 
-        function getFactionBlindDiscards() {
+        function getFactionNextTurnDraw() {
             const meta = getTrackerMeta();
-            const byFaction = meta.blindDiscards || {};
+            const byFaction = meta.nextTurnDraws || {};
             const configuredValue = Number(byFaction[currentFaction]);
-            return Math.max(0, Math.min(30, Number.isFinite(configuredValue) ? configuredValue : 0));
+            return Math.max(1, Math.min(12, Number.isFinite(configuredValue) ? configuredValue : 1));
         }
 
-        function getFactionHandSize() {
+        function setFactionNextTurnDraw(value) {
             const meta = getTrackerMeta();
-            const byFaction = meta.handSizes || {};
-            const configuredValue = Number(byFaction[currentFaction]);
-            const fallback = getCurrentEdition().defaultHandSize;
-            return Math.max(0, Math.min(12, Number.isFinite(configuredValue) ? configuredValue : fallback));
-        }
-
-        function setFactionHandSize(value) {
-            const meta = getTrackerMeta();
-            meta.handSizes = meta.handSizes || {};
-            meta.handSizes[currentFaction] = Math.max(0, Math.min(12, value));
-        }
-
-        function setFactionBlindDiscards(value) {
-            const meta = getTrackerMeta();
-            meta.blindDiscards = meta.blindDiscards || {};
-            meta.blindDiscards[currentFaction] = Math.max(0, Math.min(30, value));
+            meta.nextTurnDraws = meta.nextTurnDraws || {};
+            meta.nextTurnDraws[currentFaction] = Math.max(1, Math.min(12, value));
         }
 
         function renderTableDropdown() {
@@ -1733,7 +1971,7 @@
             const select = document.getElementById('table-select');
             currentTableCode = select.value;
             state = JSON.parse(localStorage.getItem(getTableStorageKey(currentTableCode))) || {};
-            currentFaction = getOpponentSide();
+            restoreTableViewState();
             saveState();
             render();
         }
@@ -1747,13 +1985,11 @@
             localStorage.setItem(getActiveEditionStorageKey(), currentEdition);
             tablesList = getTablesList(currentEdition);
             currentTableCode = getActiveTableCode(currentEdition, tablesList);
-            currentFaction = 'Asse';
-            includeLateWar = false;
             selectedReactionFilters = [];
             cardSearchQuery = '';
             deployUnitFilter = 'all';
             state = JSON.parse(localStorage.getItem(getTableStorageKey(currentTableCode))) || {};
-            currentFaction = getOpponentSide();
+            restoreTableViewState();
             saveState();
             renderTableDropdown();
             render();
@@ -1772,7 +2008,7 @@
             }
             currentTableCode = cleanName;
             state = JSON.parse(localStorage.getItem(getTableStorageKey(currentTableCode))) || {};
-            currentFaction = getOpponentSide();
+            restoreTableViewState();
             saveState();
             renderTableDropdown();
             render();
@@ -1789,7 +2025,7 @@
                 saveTablesList(tablesList);
                 currentTableCode = tablesList[0];
                 state = JSON.parse(localStorage.getItem(getTableStorageKey(currentTableCode))) || {};
-                currentFaction = getOpponentSide();
+                restoreTableViewState();
                 saveState();
                 renderTableDropdown();
                 render();
@@ -2000,6 +2236,23 @@
             return `Stand Fast<span class="reaction-location">(${requirement})</span>`;
         }
 
+        function adjustNextTurnDraw(delta) {
+            const nextTurnDraw = Math.max(1, Math.min(12, getFactionNextTurnDraw() + delta));
+            setFactionNextTurnDraw(nextTurnDraw);
+            document.getElementById('next-turn-draw-input').value = nextTurnDraw;
+            saveState();
+            render();
+        }
+
+        function onNextTurnDrawChange() {
+            const val = parseInt(document.getElementById('next-turn-draw-input').value);
+            if (!isNaN(val)) {
+                setFactionNextTurnDraw(val);
+                saveState();
+            }
+            render();
+        }
+
         function adjustHandSize(delta) {
             const handSize = Math.max(0, Math.min(12, getFactionHandSize() + delta));
             setFactionHandSize(handSize);
@@ -2009,26 +2262,25 @@
         }
 
         function onHandSizeChange() {
-            const val = parseInt(document.getElementById('hand-size-input').value);
-            if (!isNaN(val)) {
-                setFactionHandSize(val);
+            const value = parseInt(document.getElementById('hand-size-input').value);
+            if (!isNaN(value)) {
+                setFactionHandSize(value);
                 saveState();
             }
             render();
         }
 
         function adjustBlindDiscards(delta) {
-            const blindDiscards = Math.max(0, Math.min(30, getFactionBlindDiscards() + delta));
-            setFactionBlindDiscards(blindDiscards);
-            document.getElementById('blind-input').value = blindDiscards;
+            const value = updateFactionBlindDiscards(currentFaction, getFactionBlindDiscards() + delta);
+            document.getElementById('blind-input').value = value;
             saveState();
             render();
         }
 
         function onBlindChange() {
-            const val = parseInt(document.getElementById('blind-input').value);
-            if (!isNaN(val)) {
-                setFactionBlindDiscards(val);
+            const value = parseInt(document.getElementById('blind-input').value);
+            if (!isNaN(value)) {
+                updateFactionBlindDiscards(currentFaction, value);
                 saveState();
             }
             render();
@@ -2050,19 +2302,30 @@
 
         function setFaction(faction) {
             currentFaction = faction;
-            selectedReactionFilters = [];
-            document.getElementById('btn-axis').classList.toggle('active', faction === 'Asse');
-            document.getElementById('btn-allies').classList.toggle('active', faction === 'Alleati');
-            render();
-        }
-
-        function setPlayerSide(side) {
-            if (side !== 'Asse' && side !== 'Alleati') return;
-            getTrackerMeta().playerSide = side;
-            currentFaction = getOpponentSide(side);
+            getTrackerMeta().activeFaction = faction;
             selectedReactionFilters = [];
             saveState();
             render();
+        }
+
+        function openFactionSearch(faction) {
+            currentFaction = faction;
+            getTrackerMeta().activeFaction = faction;
+            currentFilter = 'all';
+            selectedReactionFilters = [];
+            getTrackerMeta().cardViewMode = 'cards';
+            document.querySelectorAll('.filters .filter-btn').forEach(button => button.classList.remove('active'));
+            document.getElementById('f-all').classList.add('active');
+            saveState();
+            render();
+
+            window.setTimeout(() => {
+                const searchControl = document.getElementById('card-search-control');
+                const searchInput = document.getElementById('card-search-input');
+                searchControl.hidden = false;
+                searchInput.focus();
+                searchInput.select();
+            }, 0);
         }
 
         function setCardView(viewMode) {
@@ -2074,16 +2337,18 @@
 
         function toggleLateWar(val) {
             includeLateWar = val;
+            getTrackerMeta().includeLateWar = val;
             document.getElementById('btn-late-off').classList.toggle('active', !val);
             document.getElementById('btn-late-on').classList.toggle('active', val);
             document.getElementById('phase-badge').innerText = val ? 'Late War' : 'Mid War';
             document.getElementById('phase-badge').style.color = val ? '#b91c1c' : '#16a34a';
+            saveState();
             render();
         }
 
         function handleCardToggle(cardName, isLateLocked, cardElement) {
             if (isLateLocked && !includeLateWar && !state[cardName]) {
-                if (confirm("This card belongs to Late War and is currently locked.\n\nDo you want to enable '2. + Late War' mode and mark this card as " + getCardStateLabel().toLowerCase() + "?")) {
+                if (confirm("This card belongs to Late War and is currently locked.\n\nDo you want to enable '2. + Late War' mode and reveal this card?")) {
                     toggleLateWar(true);
                     toggleCard(cardName);
                 }
@@ -2097,6 +2362,10 @@
 
             const isBeingMarked = !state[cardName];
             state[cardName] = isBeingMarked;
+            if (isTrackingOpponent()) {
+                if (isBeingMarked) addRevealTimelineEntry(currentFaction, 'card', cardName);
+                else removeLatestRevealTimelineEntry(currentFaction, 'card', cardName);
+            }
             const syncMeta = getBgaSyncMeta();
             delete syncMeta.syncedCards[cardName];
             saveState();
@@ -2126,11 +2395,14 @@
                 getEditionData().contingency.forEach(c => {
                     if (targetFactions.includes(c['Fazione'])) state[c['Nome Carta (IT)']] = false;
                 });
-                const defaultHandSize = getCurrentEdition().defaultHandSize;
-                setFactionHandSize(defaultHandSize);
-                document.getElementById('hand-size-input').value = defaultHandSize;
-                setFactionBlindDiscards(0);
-                document.getElementById('blind-input').value = 0;
+                getTrackerMeta().revealTimeline = getTrackerMeta().revealTimeline || {};
+                getTrackerMeta().revealTimeline[currentFaction] = [];
+                if (isTrackingOpponent()) {
+                    setFactionHandSize(getCurrentEdition().defaultHandSize);
+                    setFactionBlindDiscards(0);
+                } else {
+                    setFactionNextTurnDraw(1);
+                }
                 saveState();
                 render();
             }
@@ -2476,6 +2748,9 @@
             pendingBgaSync.cardsToMark.forEach(card => {
                 const cardName = card['Nome Carta (IT)'];
                 state[cardName] = true;
+                if (isTrackingOpponent() && getTargetFactions().includes(card['Fazione'])) {
+                    addRevealTimelineEntry(currentFaction, 'card', cardName);
+                }
                 syncMeta.syncedCards[cardName] = {
                     eventId: pendingBgaSync.eventIdsByCard[cardName],
                     appliedAt: new Date().toISOString()
@@ -2484,6 +2759,9 @@
             pendingBgaSync.cardsToRestore.forEach(card => {
                 const cardName = card['Nome Carta (IT)'];
                 state[cardName] = false;
+                if (isTrackingOpponent() && getTargetFactions().includes(card['Fazione'])) {
+                    removeLatestRevealTimelineEntry(currentFaction, 'card', cardName);
+                }
                 delete syncMeta.syncedCards[cardName];
             });
 
@@ -2542,28 +2820,60 @@
             });
         }
 
+        function getRevealedTimelineItems(cards) {
+            const cardsByName = new Map(cards.map(card => [card['Nome Carta (IT)'], card]));
+            const includedCards = new Set();
+            const items = [];
+
+            getRevealTimeline(currentFaction).slice().reverse().forEach(entry => {
+                if (entry.type === 'discard') {
+                    items.push({ type: 'discard' });
+                    return;
+                }
+
+                const card = cardsByName.get(entry.cardName);
+                if (entry.type === 'card' && card && state[entry.cardName] && !includedCards.has(entry.cardName)) {
+                    items.push({ type: 'card', card });
+                    includedCards.add(entry.cardName);
+                }
+            });
+
+            cards.slice().reverse().forEach(card => {
+                const cardName = card['Nome Carta (IT)'];
+                if (!includedCards.has(cardName)) items.push({ type: 'card', card });
+            });
+
+            return items;
+        }
+
         function render() {
             renderEditionMetadata();
             const targetFactions = getTargetFactions();
-            const handSize = getFactionHandSize();
-            const blindDiscards = getFactionBlindDiscards();
+            const nextTurnDraw = getFactionNextTurnDraw();
             const playerSide = getPlayerSide();
             const trackingOpponent = isTrackingOpponent();
             const trackedSideLabel = currentFaction === 'Asse' ? 'AXIS' : 'ALLIES';
-            const cardStateLabel = getCardStateLabel();
             const viewMode = getCardViewMode();
 
             document.getElementById('btn-axis').classList.toggle('active', currentFaction === 'Asse');
             document.getElementById('btn-allies').classList.toggle('active', currentFaction === 'Alleati');
-            document.getElementById('player-axis-button').classList.toggle('active', playerSide === 'Asse');
-            document.getElementById('player-allies-button').classList.toggle('active', playerSide === 'Alleati');
+            document.getElementById('btn-late-off').classList.toggle('active', !includeLateWar);
+            document.getElementById('btn-late-on').classList.toggle('active', includeLateWar);
+            document.getElementById('phase-badge').innerText = includeLateWar ? 'Late War' : 'Mid War';
+            document.getElementById('phase-badge').style.color = includeLateWar ? '#b91c1c' : '#16a34a';
             document.getElementById('view-cards-button').classList.toggle('active', viewMode === 'cards');
             document.getElementById('view-recap-button').classList.toggle('active', viewMode === 'recap');
-            document.getElementById('hand-size-title').innerText = `${trackedSideLabel} HAND SIZE${trackingOpponent ? ' (OPPONENT)' : ' (YOU)'}`;
-            document.getElementById('deck-remaining-title').innerText = `${trackedSideLabel} DECK`;
-            document.getElementById('f-played').innerText = cardStateLabel;
-            document.getElementById('hand-size-input').value = handSize;
-            document.getElementById('blind-input').value = blindDiscards;
+            document.getElementById('player-side-settings').title = `Your side: ${playerSide === 'Asse' ? 'Axis' : 'Allies'}. Change it.`;
+            document.getElementById('player-side-settings').setAttribute('aria-label', `Your side: ${playerSide === 'Asse' ? 'Axis' : 'Allies'}. Change it.`);
+            document.getElementById('own-side-controls').hidden = trackingOpponent;
+            document.getElementById('opponent-side-controls').hidden = !trackingOpponent;
+            document.getElementById('next-turn-draw-title').innerText = `${trackedSideLabel} NEXT TURN DRAW`;
+            document.getElementById('deck-remaining-title').innerText = `${trackedSideLabel} CARD STATUS`;
+            document.getElementById('f-played').innerText = 'Revealed';
+            document.getElementById('next-turn-draw-input').value = nextTurnDraw;
+            document.getElementById('hand-size-title').innerText = `${trackedSideLabel} HAND SIZE`;
+            document.getElementById('hand-size-input').value = getFactionHandSize();
+            document.getElementById('blind-input').value = getFactionBlindDiscards();
             document.getElementById('deploy-unit-control').hidden = currentFilter !== 'deploy';
             document.getElementById('deploy-unit-select').value = deployUnitFilter;
 
@@ -2580,21 +2890,42 @@
                 pillBox.innerHTML = '';
             }
 
-            // 1. Deck Logic & Remaining Calculation
+            // 1. Deck Status and Probability for the Active Perspective
             const deckList = getEditionData().deck.filter(c => targetFactions.includes(c['Fazione']));
             let activePool = deckList.filter(c => includeLateWar || c['Fase (Beginners/Early/Late)'] !== 'Tardivo');
 
             let totalActiveInPool = activePool.length;
             let totalRevealedPlayed = activePool.filter(c => !!state[c['Nome Carta (IT)']]).length;
-            
-            let unrevealedPool = Math.max(0, totalActiveInPool - totalRevealedPlayed);
-            let effectiveHandSize = Math.min(handSize, unrevealedPool);
-            let drawDeckRemaining = Math.max(0, unrevealedPool - effectiveHandSize - blindDiscards);
 
-            document.getElementById('deck-remaining').innerText = `${drawDeckRemaining} cards`;
-            
-            document.getElementById('deck-sub-breakdown').innerHTML = 
-                `Unrevealed cards: <b>${unrevealedPool}</b> (Hand: ${handSize} | Deck: ${drawDeckRemaining} | Face-down: ${blindDiscards})`;
+            const unrevealedPool = Math.max(0, totalActiveInPool - totalRevealedPlayed);
+            let cardsInDeck = unrevealedPool;
+            let probabilityPool = cardsInDeck;
+            let probabilityDrawSize = Math.min(nextTurnDraw, cardsInDeck);
+
+            if (trackingOpponent) {
+                const opponentHandSize = Math.min(getFactionHandSize(), unrevealedPool);
+                const faceDownDiscards = getFactionBlindDiscards();
+                cardsInDeck = Math.max(0, unrevealedPool - opponentHandSize - faceDownDiscards);
+                probabilityPool = unrevealedPool;
+                probabilityDrawSize = opponentHandSize;
+
+                document.getElementById('deck-primary-label').innerText = 'In deck';
+                document.getElementById('deck-secondary-label').innerText = 'Discard pile';
+                document.getElementById('deck-remaining').innerText = cardsInDeck;
+                document.getElementById('revealed-count').innerText = totalRevealedPlayed + faceDownDiscards;
+                document.getElementById('next-turn-draw-summary').innerText = `${opponentHandSize}-card hand`;
+                document.getElementById('reaction-probability-title').innerText = 'CHANCE IN OPPONENT HAND';
+            } else {
+                const singleCardDrawProbability = cardsInDeck > 0 ? (probabilityDrawSize / cardsInDeck) * 100 : 0;
+
+                document.getElementById('deck-primary-label').innerText = 'In deck';
+                document.getElementById('deck-secondary-label').innerText = 'Revealed';
+                document.getElementById('deck-remaining').innerText = cardsInDeck;
+                document.getElementById('revealed-count').innerText = totalRevealedPlayed;
+                document.getElementById('single-card-draw-probability').innerText = `${singleCardDrawProbability.toFixed(0)}%`;
+                document.getElementById('next-turn-draw-summary').innerText = `${probabilityDrawSize}-card draw`;
+                document.getElementById('reaction-probability-title').innerText = 'NEXT TURN DRAW PROBABILITY';
+            }
 
             // 2. Reaction Analysis
             const factionReactions = {};
@@ -2642,7 +2973,7 @@
 
                     const sorted = reactKeys.map(rKey => {
                         const count = countsObj[rKey];
-                        const prob = calcHandProbability(unrevealedPool, count, effectiveHandSize);
+                        const prob = calcHandProbability(probabilityPool, count, probabilityDrawSize);
                         return { key: rKey, count: count, prob: prob };
                     }).sort((a, b) => b.prob - a.prob);
 
@@ -2740,7 +3071,20 @@
             if (viewMode === 'recap') {
                 renderRecapList(filteredDeck);
             } else {
-            filteredDeck.forEach(c => {
+            const displayItems = currentFilter === 'played' && trackingOpponent
+                ? getRevealedTimelineItems(filteredDeck)
+                : filteredDeck.map(card => ({ type: 'card', card }));
+
+            displayItems.forEach(item => {
+                if (item.type === 'discard') {
+                    const discardTile = document.createElement('div');
+                    discardTile.className = 'discard-log-tile';
+                    discardTile.innerHTML = '<span class="discard-log-tile-icon" aria-hidden="true">▤</span><span class="discard-log-tile-label">Discard card</span>';
+                    mainGrid.appendChild(discardTile);
+                    return;
+                }
+
+                const c = item.card;
                 const isPlayed = !!state[c['Nome Carta (IT)']];
                 const isLateLocked = !includeLateWar && c['Fase (Beginners/Early/Late)'] === 'Tardivo';
                 const phase = c['Fase (Beginners/Early/Late)'];
@@ -2782,8 +3126,8 @@
                         <span class="reaction-label" onclick="toggleReactionFilter('${c['Fazione']}', '${reactText.includes('Stand Fast') ? 'Stand Fast' : reactText}')" title="Filter by this faction reaction">
                             ${getReactionIcon(c['Reazione (EN)'])}${getReactionLabel(reactText)}
                         </span>
-                        <button class="toggle-btn" onclick="handleCardToggle(${cardNameArg}, ${isLateLocked}, this.closest('.card-item'))">
-                            ${isPlayed ? 'Restore' : (isLateLocked ? '🔒 Locked' : cardStateLabel)}
+                        <button class="toggle-btn" onclick="handleCardToggle(${cardNameArg}, ${isLateLocked}, this.closest('.card-item'))" title="${isPlayed ? 'Undo this reveal' : 'Mark this card as revealed'}" aria-label="${isPlayed ? 'Undo this reveal' : 'Mark this card as revealed'}">
+                            ${isPlayed ? '&#8634; Undo reveal' : (isLateLocked ? '&#128274; Locked' : '&#128065; Reveal')}
                         </button>
                     </div>
                 `;
@@ -2862,7 +3206,7 @@
         });
 
         // Initial setup
-        currentFaction = getOpponentSide();
+        restoreTableViewState();
         renderTableDropdown();
         renderContingencyState();
         render();
